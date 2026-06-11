@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-ssr
+*.local
+
+# Ortam değişkenleri — kesinlikle repo'ya ekleme!
+.env
+.env.local
+.env.production
