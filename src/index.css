@@ -1,0 +1,447 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════════
+   ORGACONTROL TÜRKİYE — DESIGN SYSTEM
+   Tema: Profesyonel B2B × Çocuk Dostu
+   ═══════════════════════════════════════════════════════════════════ */
+
+@layer base {
+
+  /* ── CSS Değişkenleri ── */
+  :root {
+    --font-heading:  'Nunito',  system-ui, sans-serif;
+    --font-body:     'DM Sans', system-ui, sans-serif;
+
+    /* Marka renkleri */
+    --c-primary:    #1A65D6;    /* Kurumsal mavi       */
+    --c-primary-lt: #4B9EFF;    /* Açık mavi           */
+    --c-orange:     #FF6B35;    /* Canlı turuncu       */
+    --c-yellow:     #FFD23F;    /* Parlak sarı         */
+    --c-mint:       #06C270;    /* Taze yeşil          */
+    --c-violet:     #7C3AED;    /* Mor                 */
+
+    /* Sayfa renkleri */
+    --c-bg:         #FFFBF5;    /* Sıcak beyaz          */
+    --c-card:       #FFFFFF;
+    --c-border:     #F0E8DE;    /* Sıcak kenarlık       */
+    --c-text:       #1C1A2E;    /* Koyu lacivert metin  */
+    --c-muted:      #6B6B8A;    /* İkincil metin        */
+    --c-surface:    #FFF5E8;    /* Turuncu ton zemin    */
+  }
+
+  /* ── Temel ── */
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FFFBF5;   /* Sıcak krem-beyaz    */
+    color: #1C1A2E;
+    font-family: var(--font-body);
+    line-height: 1.65;
+  }
+
+  /* Başlıklar — Nunito (yuvarlak, sıcak, güven verici) */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #1C1A2E;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar       { width: 6px; }
+  ::-webkit-scrollbar-track { background: #FFF5E8; }
+  ::-webkit-scrollbar-thumb { background: #FFB784; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #FF6B35; }
+
+  /* Seçim */
+  ::selection { background: #FFD23F; color: #1C1A2E; }
+
+  /* Odak halkası */
+  *:focus-visible {
+    outline: 3px solid #FF6B35;
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ANİMASYONLAR
+   ═══════════════════════════════════════════════════════════════════ */
+@layer base {
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(-1deg); }
+    50%       { transform: translateY(-10px) rotate(1deg); }
+  }
+  @keyframes bounceIn {
+    0%   { opacity: 0; transform: scale(0.7); }
+    70%  { transform: scale(1.06); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-4deg); }
+    50%       { transform: rotate(4deg); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% center; }
+    to   { background-position: 200% center; }
+  }
+  @keyframes pulseSoft {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.65; }
+  }
+  @keyframes popIn {
+    0%   { transform: scale(0) rotate(-10deg); opacity: 0; }
+    80%  { transform: scale(1.08) rotate(2deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  @keyframes drawLine {
+    from { stroke-dashoffset: 1000; }
+    to   { stroke-dashoffset: 0; }
+  }
+
+  .animate-fade-up   { animation: fadeUp   0.60s cubic-bezier(.22,.68,0,1.2) both; }
+  .animate-fade-in   { animation: fadeIn   0.50s ease-out both; }
+  .animate-scale-in  { animation: scaleIn  0.45s cubic-bezier(.22,.68,0,1.2) both; }
+  .animate-float     { animation: float    4.0s ease-in-out infinite; }
+  .animate-bounce-in { animation: bounceIn 0.70s cubic-bezier(.22,.68,0,1.5) both; }
+  .animate-wiggle    { animation: wiggle   0.60s ease-in-out; }
+  .animate-pulse-soft{ animation: pulseSoft 2.5s ease-in-out infinite; }
+  .animate-pop-in    { animation: popIn    0.55s cubic-bezier(.22,.68,0,1.5) both; }
+
+  /* Gecikme yardımcıları */
+  .delay-75  { animation-delay: 0.075s; }
+  .delay-100 { animation-delay: 0.10s; }
+  .delay-150 { animation-delay: 0.15s; }
+  .delay-200 { animation-delay: 0.20s; }
+  .delay-300 { animation-delay: 0.30s; }
+  .delay-400 { animation-delay: 0.40s; }
+  .delay-500 { animation-delay: 0.50s; }
+  .delay-600 { animation-delay: 0.60s; }
+  .delay-700 { animation-delay: 0.70s; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   COMPONENT UTILITY'LERİ
+   ═══════════════════════════════════════════════════════════════════ */
+@layer components {
+
+  /* ─────────────────────────────────────────────────────
+     Tipografi sistemi
+  ───────────────────────────────────────────────────── */
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    padding: 0.35rem 0.9rem;
+    border-radius: 99px;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #FFF5E8, #FFE8C8);
+    color: #FF6B35;
+    border: 1.5px solid #FFD4B2;
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    font-weight: 900;
+    color: #1C1A2E;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+
+  .section-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    color: #6B6B8A;
+    line-height: 1.7;
+    max-width: 38rem;
+  }
+
+  /* Renkli gradient başlık vurgusu */
+  .text-gradient {
+    background: linear-gradient(135deg, #1A65D6 0%, #7C3AED 50%, #FF6B35 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(135deg, #FF6B35 0%, #FFD23F 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #1A65D6 0%, #4B9EFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ─────────────────────────────────────────────────────
+     Butonlar
+  ───────────────────────────────────────────────────── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.75rem;
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: 800;
+    border-radius: 9999px;    /* Tam yuvarlak — çocuksu */
+    background: linear-gradient(135deg, #1A65D6, #2F80ED);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(26,101,214,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 28px rgba(26,101,214,0.45);
+  }
+  .btn-primary:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .btn-orange {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.75rem;
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: 800;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #FF6B35, #FF8C55);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(255,107,53,0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-orange:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 28px rgba(255,107,53,0.45);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.75rem;
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    border-radius: 9999px;
+    background: #fff;
+    color: #1A65D6;
+    border: 2px solid #D9EAFF;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .btn-secondary:hover {
+    border-color: #4B9EFF;
+    background: #EEF5FF;
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 700;
+    border-radius: 9999px;
+    color: #6B6B8A;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-ghost:hover {
+    color: #1C1A2E;
+    background: rgba(0,0,0,0.04);
+  }
+
+  /* ─────────────────────────────────────────────────────
+     Kartlar
+  ───────────────────────────────────────────────────── */
+  .card {
+    background: #fff;
+    border-radius: 1.5rem;     /* Büyük yuvarlak köşe */
+    border: 1.5px solid #F0E8DE;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: transform 0.3s cubic-bezier(.22,.68,0,1.2),
+                box-shadow 0.3s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+  }
+
+  .card-warm {
+    background: linear-gradient(145deg, #FFFDF9, #FFF5E8);
+    border-radius: 1.5rem;
+    border: 1.5px solid #FFE0C4;
+    box-shadow: 0 4px 20px rgba(255,107,53,0.08);
+  }
+
+  .card-glass {
+    background: rgba(255, 251, 245, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 1.5rem;
+    border: 1.5px solid rgba(255,255,255,0.9);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+
+  /* ─────────────────────────────────────────────────────
+     Rozetler / Badge
+  ───────────────────────────────────────────────────── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 99px;
+  }
+  .badge-blue   { @apply badge bg-blue-50  text-blue-700  border border-blue-100; }
+  .badge-orange { background: #FFF0EA; color: #FF6B35; border: 1px solid #FFD4B2; @apply badge; }
+  .badge-yellow { background: #FFFBE8; color: #D99000; border: 1px solid #FFE680; @apply badge; }
+  .badge-mint   { background: #EAFAF4; color: #06A860; border: 1px solid #A8EDD4; @apply badge; }
+  .badge-violet { @apply badge bg-violet-50 text-violet-700 border border-violet-100; }
+  .badge-gray   { @apply badge bg-gray-100 text-gray-600; }
+
+  /* ─────────────────────────────────────────────────────
+     Form elemanları
+  ───────────────────────────────────────────────────── */
+  .input-field {
+    width: 100%;
+    padding: 0.8rem 1.1rem;
+    background: #fff;
+    border: 2px solid #F0E8DE;
+    border-radius: 0.875rem;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: #1C1A2E;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .input-field::placeholder { color: #B0A898; }
+  .input-field:focus {
+    border-color: #4B9EFF;
+    box-shadow: 0 0 0 4px rgba(75,158,255,0.12);
+  }
+  .input-error {
+    border-color: #FF6B35 !important;
+    box-shadow: 0 0 0 4px rgba(255,107,53,0.12) !important;
+  }
+
+  /* ─────────────────────────────────────────────────────
+     Arka plan desenleri
+  ───────────────────────────────────────────────────── */
+  .bg-dots-warm {
+    background-color: #FFFBF5;
+    background-image: radial-gradient(circle, #FFD4B2 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+  }
+
+  .bg-dots-blue {
+    background-color: #EEF5FF;
+    background-image: radial-gradient(circle, #AACFFF 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+
+  .bg-kids-pattern {
+    background-color: #FFFBF5;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(255,210,63,0.15) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(255,107,53,0.12) 0%, transparent 40%),
+      radial-gradient(circle at 60% 10%, rgba(75,158,255,0.12) 0%, transparent 35%),
+      radial-gradient(circle at 10% 80%, rgba(124,58,237,0.08) 0%, transparent 35%);
+  }
+
+  .bg-section-alt {
+    background: linear-gradient(180deg, #FFF5E8 0%, #FFFBF5 100%);
+  }
+
+  /* Confetti renk blob'ları */
+  .blob {
+    border-radius: 60% 40% 55% 45% / 45% 55% 45% 55%;
+    filter: blur(0px);
+  }
+
+  /* ─────────────────────────────────────────────────────
+     Shimmer yüklenme
+  ───────────────────────────────────────────────────── */
+  .shimmer {
+    background: linear-gradient(90deg, #FFF5E8 25%, #FFE8C8 50%, #FFF5E8 75%);
+    background-size: 200% auto;
+    animation: shimmer 1.5s linear infinite;
+  }
+
+  /* ─────────────────────────────────────────────────────
+     Yardımcılar
+  ───────────────────────────────────────────────────── */
+  .scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+
+  /* Hover'da büyüt */
+  .hover-lift {
+    transition: transform 0.25s cubic-bezier(.22,.68,0,1.2),
+                box-shadow 0.25s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.14);
+  }
+
+  /* Renkli alt kenarlık */
+  .border-gradient-warm {
+    border-bottom: 3px solid;
+    border-image: linear-gradient(90deg, #FF6B35, #FFD23F, #06C270) 1;
+  }
+}
